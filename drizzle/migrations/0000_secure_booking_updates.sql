@@ -1,0 +1,1 @@
+ALTER POLICY "users update own booking" ON public.bookings WITH CHECK ((auth.uid() = user_id) OR has_role(auth.uid(), 'marshal'::app_role) OR has_role(auth.uid(), 'admin'::app_role));
